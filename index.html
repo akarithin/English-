@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4000 Essential English Words | Book 1 Study Hub</title>
+<style>
+:root{--ink:#25324a;--muted:#68758b;--bg:#f4f7fc;--card:#fff;--blue:#4969d8;--blue2:#eaf0ff;--green:#16865b;--red:#c34455;--line:#e5eaf3}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:linear-gradient(120deg,#334caa,#738be8);color:white;padding:26px 20px}
+.wrap{max-width:1150px;margin:auto;padding:0 18px}header h1{margin:0 0 6px;font-size:clamp(24px,4vw,36px)}header p{margin:0;opacity:.92}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}nav button,.btn{border:0;border-radius:10px;padding:11px 16px;background:var(--blue2);color:#304da9;font-weight:700;cursor:pointer}nav button.active,.btn.primary{background:var(--blue);color:#fff}
+main{padding:10px 0 40px}.panel{display:none}.panel.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 5px 20px #25324a0a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.unit{border:1px solid var(--line);border-radius:13px;padding:15px;background:#fff}.unit h3{margin:0 0 5px}.muted{color:var(--muted)}select{padding:10px;border:1px solid var(--line);border-radius:9px;background:white;max-width:100%}
+iframe{width:100%;height:75vh;border:1px solid var(--line);border-radius:12px;background:#fff}.question{padding:16px;border:1px solid var(--line);border-radius:12px;margin:13px 0}.question p{font-weight:700;margin:0 0 10px}.option{display:block;padding:8px 10px;margin:6px 0;border-radius:8px;background:#f7f9fd;cursor:pointer}.option input{margin-right:8px}.feedback{margin-top:9px;padding:10px;border-radius:8px;display:none}.correct{background:#e8f7ef;color:#126b49}.wrong{background:#fff0f1;color:#a52d40}.score{font-size:24px;font-weight:800}.small{font-size:13px}.tag{display:inline-block;padding:4px 9px;border-radius:20px;background:#edf2ff;color:#3b56b2;font-size:12px;font-weight:700}
+@media(max-width:600px){.card{padding:15px}iframe{height:65vh}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>4000 Essential English Words · Book 1</h1>
+<p>Your vocabulary study hub — read, practise, check your answers and improve every day.</p>
+</div></header>
+<div class="wrap">
+<nav>
+<button class="active" data-tab="home">Dashboard</button>
+<button data-tab="book">Read the Book</button>
+<button data-tab="quiz">Unit Quiz</button>
+</nav>
+<main>
+<section id="home" class="panel active">
+<div class="card">
+<h2>Welcome to your Book 1 study hub</h2>
+<p>Choose a unit, study the vocabulary in your book, and take a practice quiz. Submit your answers to see your score and the correct answers.</p>
+<div class="grid">
+<div class="unit"><span class="tag">30 units</span><h3>Study by unit</h3><p class="muted">Work through the book one unit at a time.</p></div>
+<div class="unit"><span class="tag">Instant feedback</span><h3>Check your answers</h3><p class="muted">See correct answers and explanations after submission.</p></div>
+<div class="unit"><span class="tag">Self-study</span><h3>Learn at your pace</h3><p class="muted">Retry quizzes and review mistakes.</p></div>
+</div>
+</div>
+<div class="card"><h2>Book units</h2><p class="muted small">Select a unit to open its quiz. The linked PDF remains the source for the complete lesson content.</p><div id="unitGrid" class="grid"></div></div>
+</section>
+<section id="book" class="panel">
+<div class="card">
+<h2>Read 4000 Essential English Words — Book 1</h2>
+<p class="muted">The book is loaded from the PDF address you provided. If the publisher's host blocks embedding, use the Open PDF button.</p>
+<a class="btn primary" href="https://can-ada.net/wp-content/uploads/2022/07/4000-Essential-English-Words-Book-1.pdf" target="_blank" rel="noopener">Open PDF in a new tab</a>
+<p></p>
+<iframe title="4000 Essential English Words Book 1 PDF" src="https://can-ada.net/wp-content/uploads/2022/07/4000-Essential-English-Words-Book-1.pdf"></iframe>
+</div>
+</section>
+<section id="quiz" class="panel">
+<div class="card">
+<h2>Unit practice quiz</h2>
+<label for="unitSelect"><strong>Select unit:</strong> </label>
+<select id="unitSelect"></select>
+<p class="muted small" id="quizNote">Choose an answer for every question, then submit.</p>
+<div id="quizArea"></div>
+<div style="display:flex;gap:9px;flex-wrap:wrap">
+<button class="btn primary" id="submitBtn">Submit answers</button>
+<button class="btn" id="retryBtn">Try again</button>
+</div>
+<div id="results" class="card" style="display:none;margin-top:18px"></div>
+</div>
+</section>
+</main>
+</div>
+<script>
+const unitNames = [
+"The Lion and the Rabbit","The Laboratory","The Report","The Dog's Bell","The Jackal and the Sun Child",
+"The Friendly Ghost","The Best Prince","How the Sun and the Moon Were Made","The Starfish","The First Peacock",
+"Princess Rose and the Creature","The Crazy Artist","The Farmer and the Cats","A Magical Book","The Big Race",
+"Adams County's Gold","The Race for Water","The Little Red Chicken","Shipwrecked","The Seven Cities of Gold",
+"Katy","A Better Reward","The Camp","A Strong Friendship","Joe's Pond","Archie and His Donkey",
+"The Spider and the Bird","The Party","How the World Got Light","Cats and Secrets"
+];
+// Original practice questions for Unit 1. Add independently written questions to expand other units.
+const quizzes = {
+1:[
+{q:"What does “afraid” mean?",o:["Feeling fear","Feeling hungry","Feeling sleepy","Feeling excited"],a:0,e:"Afraid means feeling fear or being frightened."},
+{q:"If two people agree, they…",o:["have the same opinion","start an argument","run away","stay silent"],a:0,e:"Agree means to have the same opinion or say yes to an idea."},
+{q:"Which word means “to reach a place”?",o:["attack","arrive","hide","hunt"],a:1,e:"Arrive means to reach a place."},
+{q:"What is the opposite of “safe”?",o:["clever","pleased","dangerous","well"],a:2,e:"Safe means not in danger. Dangerous means not safe."},
+{q:"If you hide, you…",o:["make yourself difficult to see","make a promise","answer a question","arrive early"],a:0,e:"Hide means to put yourself or something where others cannot see it."},
+{q:"Which word means “smart” or “quick to learn”?",o:["cruel","clever","angry","bottom"],a:1,e:"Clever means intelligent or quick to understand things."},
+{q:"A promise is…",o:["a loud sound","a statement that you will do something","a kind of animal","the lowest part"],a:1,e:"A promise is when you say that you will certainly do something."},
+{q:"If you reply, you…",o:["give an answer","go hunting","feel afraid","attack someone"],a:0,e:"Reply means to answer someone."},
+{q:"What does “moment” mean?",o:["a very long year","a short period of time","a large amount","a safe place"],a:1,e:"A moment is a very short period of time."},
+{q:"Which word means “to look for animals to catch”?",o:["hunt","agree","arrive","reply"],a:0,e:"Hunt means to search for and catch or kill wild animals."}
+]};
+const grid=document.getElementById('unitGrid'), sel=document.getElementById('unitSelect');
+unitNames.forEach((name,i)=>{let n=i+1;grid.insertAdjacentHTML('beforeend',`<div class="unit"><span class="tag">UNIT ${n}</span><h3>${name}</h3><p class="muted small">${n===1?'Practice quiz available':'Study the unit in the PDF. Quiz content can be added for this unit.'}</p><button class="btn" onclick="goQuiz(${n})">Open unit</button></div>`);sel.insertAdjacentHTML('beforeend',`<option value="${n}">Unit ${n} — ${name}</option>`)});
+function goQuiz(n){sel.value=n;document.querySelector('[data-tab="quiz"]').click();renderQuiz()}
+function renderQuiz(){
+ const n=+sel.value, qs=quizzes[n]||[], area=document.getElementById('quizArea'), res=document.getElementById('results');
+ res.style.display='none';
+ if(!qs.length){area.innerHTML=`<div class="card"><h3>Unit ${n}: ${unitNames[n-1]}</h3><p>This unit is available in the embedded book. Its interactive question set has not been added yet. You can still read the unit in the Book tab.</p><button class="btn" onclick="document.querySelector('[data-tab=book]').click()">Read the book</button></div>`;return}
+ area.innerHTML=qs.map((q,i)=>`<div class="question" data-q="${i}"><p>${i+1}. ${q.q}</p>${q.o.map((o,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}">${o}</label>`).join('')}<div class="feedback" id="fb${i}"></div></div>`).join('');
+ document.getElementById('submitBtn').disabled=false;
+}
+function submitQuiz(){
+ const n=+sel.value,qs=quizzes[n]||[];if(!qs.length)return;
+ let score=0,unanswered=0;
+ qs.forEach((q,i)=>{const chosen=document.querySelector(`input[name=q${i}]:checked`);const fb=document.getElementById(`fb${i}`);fb.style.display='block';
+ if(!chosen){unanswered++;fb.className='feedback wrong';fb.innerHTML=`Not answered. <strong>Correct answer:</strong> ${q.o[q.a]}. ${q.e}`;}
+ else if(+chosen.value===q.a){score++;fb.className='feedback correct';fb.innerHTML=`Correct! ${q.e}`;}
+ else{fb.className='feedback wrong';fb.innerHTML=`Your answer: ${q.o[+chosen.value]}.<br><strong>Correct answer:</strong> ${q.o[q.a]}. ${q.e}`;}
+ });
+ const pct=Math.round(score/qs.length*100),r=document.getElementById('results');
+ r.style.display='block';r.innerHTML=`<div class="score">${score} / ${qs.length} correct</div><h3>Your result: ${pct}%</h3><p>${unanswered} unanswered · ${qs.length-score-unanswered} incorrect</p><p>${pct>=80?'Great work! Keep practising.':pct>=50?'Good effort. Review the answers and try again.':'Keep learning. Read the unit again and retry the quiz.'}</p>`;
+ document.getElementById('submitBtn').disabled=true;r.scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active')}));
+sel.addEventListener('change',renderQuiz);document.getElementById('submitBtn').addEventListener('click',submitQuiz);document.getElementById('retryBtn').addEventListener('click',renderQuiz);renderQuiz();
+</script>
+</body></html>
